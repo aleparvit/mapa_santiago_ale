@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rio Santiago | Mapa principal</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="control-panel">
+            <div class="panel-kicker">Prototipo del mapa principal</div>
+            <h1>Químicos en el río Santiago y descargas registradas</h1>
+            <p class="panel-intro">
+                Vista narrativa del promedio anual por sitio de muestreo con una capa activable
+                de descargas REPDA para explorar patrones territoriales de presión ambiental.
+            </p>
+
+            <div class="control-block">
+                <label for="year-slider">Año</label>
+                <div class="slider-readout">
+                    <input type="range" id="year-slider" min="0" max="0" step="1" value="0">
+                    <div class="slider-year" id="year-value"></div>
+                </div>
+            </div>
+
+            <div class="control-block">
+                <label for="parameter-select">Parámetro</label>
+                <select id="parameter-select"></select>
+            </div>
+
+            <div class="control-block">
+                <label class="checkbox-row">
+                    <input type="checkbox" id="toggle-repda" checked>
+                    <span>Mostrar descargas REPDA</span>
+                </label>
+            </div>
+
+            <div class="control-block" id="repda-mode-block">
+                <label for="repda-mode-select">Modo REPDA</label>
+                <select id="repda-mode-select">
+                    <option value="clusters">Clusters</option>
+                    <option value="points">Puntos individuales</option>
+                </select>
+            </div>
+
+            <div class="control-block" id="repda-use-block">
+                <label for="repda-use-select">Uso REPDA</label>
+                <select id="repda-use-select">
+                    <option value="ALL">Todos</option>
+                </select>
+            </div>
+
+            <section class="legend-card">
+                <h2>Leyenda</h2>
+                <div id="metric-summary" class="metric-summary"></div>
+                <div id="monitoring-legend" class="legend-scale"></div>
+                <div class="legend-divider"></div>
+                <div class="legend-item">
+                    <span class="legend-chip repda-chip"></span>
+                    <div>
+                        <strong>Descargas REPDA</strong>
+                        <p>Las empresas se pueden ver como clusters o puntos con tamaño según volumen registrado.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="note-card">
+                <h2>Nota metodológica</h2>
+                <p>
+                    El mapa resume el <strong>promedio anual</strong> del parámetro seleccionado por sitio
+                    de muestreo. La proximidad espacial entre descargas y puntos de monitoreo
+                    <strong>no implica causalidad directa</strong>.
+                </p>
+            </section>
+        </aside>
+
+        <main class="map-stage">
+            <div class="map-heading">
+                <div>
+                    <div class="heading-kicker">Río Santiago</div>
+                    <h2 id="map-title">Promedio anual de contaminantes por sitio</h2>
+                </div>
+                <p id="map-subtitle">
+                    Cambia el año y el parámetro para ver cómo varía la presencia promedio anual en los 13 sitios de monitoreo.
+                </p>
+            </div>
+            <div id="map"></div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Estado temporal del scraping
+data/interim/
+
+# Archivos locales del sistema o editor
+.vscode/
